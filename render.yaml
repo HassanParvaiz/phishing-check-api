@@ -1,0 +1,10 @@
+# Configuratie voor Render (https://render.com): hoe de API gebouwd en gestart wordt.
+services:
+  - type: web
+    name: phishing-check-api
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt && python scripts/maak_klein_model.py
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health

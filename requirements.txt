@@ -1,0 +1,11 @@
+# Webserver en API
+fastapi==0.168.4
+uvicorn==0.58.0
+slowapi==0.1.10
+pydantic==2.14.4
+
+# AI-model
+onnxruntime==1.32.0
+tokenizers==0.23.3
+numpy==2.5.5
+onnx==1.24.0  # enkel nodig voor scripts/maak_klein_model.py
