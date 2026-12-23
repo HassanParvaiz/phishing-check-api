@@ -2,7 +2,9 @@
 
 Een publieke AI-API die controleert of een tekst of e-mail phishing is. Je stuurt een tekst en krijgt JSON terug met een **score**, een **label** (`verdacht` of `veilig`) en de **redenen**.
 
-**Publieke URL:** _volgt na de eerste deploy op Render_
+**Publieke URL:** https://phishing-check-api.onrender.com
+
+**Documentatie en testen:** https://phishing-check-api.onrender.com/docs
 
 > De API draait op een gratis server die na 15 minuten zonder verkeer in slaap valt. **De eerste call kan daardoor een minuut of langer duren.** Open eerst de documentatiepagina (`/docs`) en probeer daarna een verzoek.
 
@@ -21,7 +23,7 @@ Phishingberichten misleiden mensen in plaats van computers. Veel mensen voelen d
 ### Voorbeeldverzoek
 
 ```bash
-curl -X POST "https://JOUW-URL/check" \
+curl -X POST "https://phishing-check-api.onrender.com/check" \
   -H "Content-Type: application/json" \
   -d '{"tekst": "Beste klant, uw bankrekening is geblokkeerd. Bevestig binnen 24 uur uw gegevens via http://kbc-beveiliging.example.com"}'
 ```
@@ -31,7 +33,7 @@ curl -X POST "https://JOUW-URL/check" \
 ```json
 {
   "label": "verdacht",
-  "score": 0.9971,
+  "score": 0.9967,
   "redenen": [
     {
       "code": "tijdsdruk",
@@ -55,7 +57,7 @@ curl -X POST "https://JOUW-URL/check" \
     }
   ],
   "advies": "Klik niet op links en geef geen gegevens door. Controleer het bericht via de officiële website of app van de afzender.",
-  "model_kansen": { "legitiem": 0.0029, "spam": 0.0018, "fraude": 0.9952 }
+  "model_kansen": { "legitiem": 0.0033, "spam": 0.0017, "fraude": 0.9951 }
 }
 ```
 
